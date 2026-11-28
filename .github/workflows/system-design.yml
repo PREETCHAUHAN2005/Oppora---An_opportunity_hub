@@ -1,0 +1,70 @@
+name: Build system design document
+
+on:
+  push:
+    branches:
+      - codex/system-design-document
+    paths:
+      - docs/system-design/content.json
+      - docs/system-design/build_report.py
+      - .github/workflows/system-design.yml
+
+permissions:
+  contents: write
+
+jobs:
+  document:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out document source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Set up document runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install document packages
+        run: python -m pip install 'reportlab>=4.4,<5' 'pypdf>=5,<7'
+      - name: Generate submission PDF
+        run: python docs/system-design/build_report.py
+      - name: Install page renderer
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Render pages for layout checks
+        run: |
+          mkdir -p /tmp/oppora-document-qa
+          pdftoppm -r 110 -png docs/Oppora_System_Design.pdf /tmp/oppora-document-qa/page
+          pdfinfo docs/Oppora_System_Design.pdf
+      - name: Publish page previews for visual review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          endpoint = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/git/blobs"
+          for image_file in sorted(Path("/tmp/oppora-document-qa").glob("page-*.png")):
+              encoded = base64.b64encode(image_file.read_bytes()).decode("ascii")
+              payload = json.dumps({"content": encoded, "encoding": "utf-8"}).encode("utf-8")
+              request = Request(endpoint, data=payload, method="POST", headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "Content-Type": "application/json"
+              })
+              with urlopen(request) as response:
+                  item = json.load(response)
+              print("QA_IMAGE", image_file.name, item["sha"])
+          PY
+      - name: Save generated document
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/Oppora_System_Design.pdf
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'Generate Oppora system design submission PDF'
+          git push origin HEAD:codex/system-design-document
