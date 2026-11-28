@@ -1,0 +1,141 @@
+/* ============================================================
+   MODAL COMPONENT STYLES
+   ============================================================ */
+
+.oppora-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: rgba(15, 40, 32, 0.45);
+  backdrop-filter: blur(2px);
+  animation: oppora-modal-fade-in var(--transition-fast) forwards;
+}
+
+.oppora-modal {
+  position: relative;
+  z-index: var(--z-modal);
+  width: 100%;
+  max-height: calc(100vh - var(--space-8));
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  outline: none;
+  animation: oppora-modal-scale-in var(--transition-base) forwards;
+}
+
+/* ── Sizes ── */
+.oppora-modal--sm {
+  max-width: 420px;
+}
+
+.oppora-modal--md {
+  max-width: 560px;
+}
+
+.oppora-modal--lg {
+  max-width: 720px;
+}
+
+.oppora-modal--xl {
+  max-width: 920px;
+}
+
+/* ── Sections ── */
+.oppora-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.oppora-modal__title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-snug);
+  margin: 0;
+}
+
+.oppora-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.oppora-modal__close:hover {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+}
+
+.oppora-modal__close:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.oppora-modal__body {
+  padding: var(--space-6);
+  overflow-y: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+}
+
+.oppora-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* ── Animations ── */
+@keyframes oppora-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oppora-modal-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .oppora-modal__header,
+  .oppora-modal__body,
+  .oppora-modal__footer {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}

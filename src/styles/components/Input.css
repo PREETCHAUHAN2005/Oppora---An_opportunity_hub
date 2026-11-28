@@ -1,0 +1,175 @@
+/* ============================================================
+   INPUT COMPONENT STYLES
+   ============================================================ */
+
+.oppora-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-family);
+}
+
+.oppora-input-field--full {
+  width: 100%;
+}
+
+.oppora-input-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-snug);
+}
+
+.oppora-input-required {
+  color: var(--color-error);
+}
+
+.oppora-input-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.oppora-input-control:hover:not(.oppora-input-field--disabled .oppora-input-control) {
+  border-color: var(--color-text-muted);
+}
+
+/* ── Focus state ── */
+.oppora-input-control:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(23, 59, 48, 0.12);
+}
+
+/* ── Error state ── */
+.oppora-input-field--error .oppora-input-control {
+  border-color: var(--color-error);
+}
+
+.oppora-input-field--error .oppora-input-control:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(185, 74, 72, 0.14);
+}
+
+/* ── Disabled state ── */
+.oppora-input-field--disabled .oppora-input-control {
+  background-color: var(--color-surface-secondary);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.oppora-input-field--disabled .oppora-input-label {
+  color: var(--color-text-muted);
+}
+
+/* ── Input Element ── */
+.oppora-input {
+  width: 100%;
+  height: var(--space-10);
+  padding: 0 var(--space-3);
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+}
+
+.oppora-input:focus-visible {
+  outline: none;
+}
+
+.oppora-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.oppora-input:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.oppora-input-control--with-icon .oppora-input {
+  padding-left: var(--space-10);
+}
+
+.oppora-input-control--with-toggle .oppora-input {
+  padding-right: var(--space-10);
+}
+
+/* ── Leading Icon ── */
+.oppora-input-icon {
+  position: absolute;
+  left: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.oppora-input-control:focus-within .oppora-input-icon {
+  color: var(--color-primary);
+}
+
+.oppora-input-field--error .oppora-input-icon {
+  color: var(--color-error);
+}
+
+/* ── Password Visibility Toggle ── */
+.oppora-input-toggle {
+  position: absolute;
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.oppora-input-toggle:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-secondary);
+}
+
+.oppora-input-toggle:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.oppora-input-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Helper & Error Messages ── */
+.oppora-input-helper {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-snug);
+}
+
+.oppora-input-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}

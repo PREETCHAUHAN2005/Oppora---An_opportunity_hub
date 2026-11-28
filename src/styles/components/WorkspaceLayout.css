@@ -1,0 +1,106 @@
+/* ============================================================
+   WORKSPACE LAYOUT STYLES
+   ============================================================ */
+
+.workspace-layout {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--color-background);
+}
+
+.workspace-layout__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.workspace-layout__main {
+  flex: 1;
+  padding: var(--space-8);
+  width: 100%;
+  max-width: var(--max-width-lg);
+  margin: 0 auto;
+}
+
+/* ── Mobile Top Bar (hidden on desktop) ── */
+.workspace-layout__mobile-bar {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--navbar-height);
+  padding: 0 var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.workspace-layout__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-inverse);
+  transition: background-color var(--transition-fast);
+}
+
+.workspace-layout__menu-btn:hover {
+  background-color: var(--color-primary-light);
+}
+
+.workspace-layout__menu-btn:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.workspace-layout__mobile-brand {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-accent);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* ── Auth Loading State ── */
+.workspace-layout__loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+}
+
+.workspace-layout__spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: workspace-spin 0.75s linear infinite;
+}
+
+@keyframes workspace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Mobile Responsive (< 1024px) ── */
+@media (max-width: 1023px) {
+  .workspace-layout__body {
+    margin-left: 0;
+  }
+
+  .workspace-layout__mobile-bar {
+    display: flex;
+  }
+
+  .workspace-layout__main {
+    padding: var(--space-6) var(--space-4);
+  }
+}

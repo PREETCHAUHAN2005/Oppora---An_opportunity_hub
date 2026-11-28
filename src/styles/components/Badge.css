@@ -1,0 +1,135 @@
+/* ============================================================
+   BADGE COMPONENT STYLES
+   ============================================================ */
+
+.oppora-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ── Sizes ── */
+.oppora-badge--sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.oppora-badge--md {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.oppora-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.oppora-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Neutral / Brand Variants ── */
+.oppora-badge--default {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.oppora-badge--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+
+.oppora-badge--accent {
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  border-color: var(--color-accent-dark);
+}
+
+/* ── Semantic Variants ── */
+.oppora-badge--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: rgba(39, 129, 91, 0.25);
+}
+
+.oppora-badge--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: rgba(178, 133, 62, 0.25);
+}
+
+.oppora-badge--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: rgba(185, 74, 72, 0.25);
+}
+
+.oppora-badge--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: rgba(68, 117, 175, 0.25);
+}
+
+/* ── Opportunity Category Variants ── */
+.oppora-badge--internship {
+  background-color: rgba(39, 129, 91, 0.12);
+  color: var(--color-cat-internship);
+  border-color: rgba(39, 129, 91, 0.25);
+}
+
+.oppora-badge--scholarship {
+  background-color: rgba(178, 133, 62, 0.12);
+  color: var(--color-cat-scholarship);
+  border-color: rgba(178, 133, 62, 0.25);
+}
+
+.oppora-badge--hackathon {
+  background-color: rgba(196, 104, 39, 0.12);
+  color: var(--color-cat-hackathon);
+  border-color: rgba(196, 104, 39, 0.25);
+}
+
+.oppora-badge--opensource {
+  background-color: rgba(68, 117, 175, 0.12);
+  color: var(--color-cat-opensource);
+  border-color: rgba(68, 117, 175, 0.25);
+}
+
+.oppora-badge--fellowship {
+  background-color: rgba(123, 79, 160, 0.12);
+  color: var(--color-cat-fellowship);
+  border-color: rgba(123, 79, 160, 0.25);
+}
+
+.oppora-badge--mentorship {
+  background-color: rgba(46, 139, 139, 0.12);
+  color: var(--color-cat-mentorship);
+  border-color: rgba(46, 139, 139, 0.25);
+}
+
+.oppora-badge--outline {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.oppora-badge--skill {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}

@@ -1,0 +1,48 @@
+/* ============================================================
+   CONFIRM DIALOG COMPONENT STYLES
+   ============================================================ */
+
+.oppora-confirm-dialog__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.oppora-confirm-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.oppora-confirm-dialog__icon--default {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-primary);
+}
+
+.oppora-confirm-dialog__icon--danger {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.oppora-confirm-dialog__message {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.oppora-confirm-dialog__message p {
+  margin: 0;
+}
+
+.oppora-confirm-dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  width: 100%;
+}
