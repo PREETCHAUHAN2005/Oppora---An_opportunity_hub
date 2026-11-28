@@ -44,8 +44,6 @@ const FOOTER_COLUMNS = [
   }
 ];
 
-const CURRENT_YEAR = new Date().getFullYear();
-
 function Footer() {
   return (
     <footer className="footer">
@@ -75,9 +73,15 @@ function Footer() {
             <span className="footer__logo-text">oppora.</span>
           </Link>
 
-          <p className="footer__copyright">
-            &copy; {CURRENT_YEAR} Oppora. Student Opportunity Discovery &amp; Application Workspace.
-          </p>
+          <div className="footer__attribution">
+            <p className="footer__developer">
+              Developed &amp; Maintained By: Preet Chauhan · CSE 22
+            </p>
+            <p className="footer__team">Full Stack Development Team</p>
+            <p className="footer__copyright">
+              &copy; 2026 ABESEC Ghaziabad. All Rights Reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

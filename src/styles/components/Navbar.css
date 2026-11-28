@@ -29,6 +29,19 @@
   flex-shrink: 0;
 }
 
+.navbar__brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.navbar__institution {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+}
+
 .navbar__logo-mark {
   display: inline-flex;
   align-items: center;
