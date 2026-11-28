@@ -1,5 +1,7 @@
 # Oppora System Design Document
 
+[Download the submission PDF](./Oppora_System_Design.pdf)
+
 Student Opportunity Discovery and Application Management Platform
 
 **ABESEC Ghaziabad**  
