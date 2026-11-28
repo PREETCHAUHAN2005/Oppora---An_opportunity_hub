@@ -29,11 +29,14 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar__inner container">
-        <Link to="/" className="navbar__brand" aria-label="Oppora Home">
+        <Link to="/" className="navbar__brand" aria-label="Oppora Home — ABESEC Ghaziabad">
           <span className="navbar__logo-mark" aria-hidden="true">
             <ArrowUpRight size={18} strokeWidth={2.5} />
           </span>
-          <span className="navbar__logo-text">oppora.</span>
+          <span className="navbar__brand-copy">
+            <span className="navbar__logo-text">oppora.</span>
+            <span className="navbar__institution">ABESEC Ghaziabad</span>
+          </span>
         </Link>
 
         <nav className="navbar__nav" aria-label="Main navigation">

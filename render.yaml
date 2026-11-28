@@ -2,6 +2,7 @@ services:
   - type: web
     name: oppora
     runtime: static
+    branch: main
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:

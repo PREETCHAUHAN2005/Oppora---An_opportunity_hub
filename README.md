@@ -11,6 +11,41 @@
 
 ---
 
+## FSD Evaluation Access
+
+**Render URL:** <!-- Add your working Render deployment URL here after deployment. -->
+
+| Submission Detail | Value |
+|---|---|
+| Institution | ABESEC Ghaziabad |
+| Developed & Maintained By | Preet Chauhan |
+| Branch and Section | CSE 22 |
+| Team | Full Stack Development Team |
+| Copyright | © 2026 ABESEC Ghaziabad. All Rights Reserved. |
+
+### User Roles and Dummy Login Credentials
+
+| User Role | Username / Email | Password | Available Access |
+|---|---|---|---|
+| Student (demo) | `student@example.com` | `OpporaDemo123!` | Student dashboard, discovery, bookmarks, tracker, calendar, profile and settings |
+| Admin | N/A — not implemented | N/A — not implemented | This frontend prototype has no administrator role or admin dashboard |
+
+These public dummy credentials are defined in [AuthContext.jsx](./src/context/AuthContext.jsx). The login form uses an **email address** as the username. Locally registered student profiles use their signup email and the same public demo password, `OpporaDemo123!`; there are no additional login roles.
+
+### Evaluator Walkthrough
+
+1. Open the Render URL above once it has been filled in and choose **Log in**.
+2. Enter the student credentials, or click **Continue with demo account** for instant access without registration.
+3. On the dashboard, click **Load Sample Data** to populate the demonstration workspace.
+4. Browse opportunities, save a listing, add it to the tracker, move it between stages, and inspect the deadline calendar.
+5. Update the student profile to see recommendations change, then use **Log out** when finished.
+
+All opportunities and login accounts are demonstrations. Workspace data is stored in the current browser and does not sync between devices. No real application is submitted and no personal passwords are required.
+
+**Deployment verification:** Pending. The Render URL is intentionally blank; complete the checks in the [Render deployment roadmap](./docs/RENDER_DEPLOYMENT.md) after publishing.
+
+---
+
 ## Overview
 
 **Oppora** is a frontend-only React web application designed to help college students discover internships, scholarships, hackathons, open-source programs, fellowships, and mentorships while managing application progress and deadlines in one calm, structured workspace.
@@ -47,6 +82,8 @@ Oppora centralizes discovery and application management into a unified static we
 ---
 
 ## Application Screenshots
+
+These screenshots show the original interface. The current source adds the FSD college header and developer footer attribution.
 
 ### Landing Page
 ![Oppora Landing Page](./docs/screenshots/landing.png)
@@ -170,14 +207,18 @@ oppora/
 
 ### Prerequisites
 
-- **Node.js** 18+ (20+ recommended)
-- **npm** 9+
+- **Node.js** 24.22.1 (pinned in [`.node-version`](./.node-version) for Render and CI). The installed Vite tooling requires Node 20.19+ or 22.12+.
+- **npm** (included with Node.js)
 
 ### Installation
 
 ```bash
-npm install
+git clone https://github.com/PREETCHAUHAN2005/Oppora---An_opportunity_hub.git
+cd Oppora---An_opportunity_hub
+npm ci
 ```
+
+If you already have the repository, run `npm ci` from its root after pulling the latest changes. Use `npm install` when intentionally changing dependencies. On Windows PowerShell, `npm.cmd` can be used in place of `npm`.
 
 ### Local Development
 
@@ -198,9 +239,7 @@ npm run preview
 
 ### Demo Login Credentials
 
-- **Email:** `student@example.com`
-- **Demo Password:** `OpporaDemo123!`
-- **Quick Access:** Click **"Continue with demo account"** on `/login` for instant single-click entry.
+See the [evaluator access table](#fsd-evaluation-access) for every available role and the preconfigured student login. The app has a student workspace and does not implement an administrator account.
 
 ### How Demo Authentication Works
 
@@ -250,29 +289,30 @@ npm run build
 ```
 
 - **Unit Tests (`tests/oppora.test.js`)**: 5 test suites covering dataset integrity (50 listings across 6 categories + expired edge cases), `dateUtils`, `filterUtils`, `recommendation`, and `validation`.
-- **Linter**: `oxlint` passes with 0 warnings and 0 errors.
-- **End-to-End Browser Verification**: Verified against the production preview build (`vite preview`) across desktop (`1440×900`) and mobile (`375×812`) viewports with zero console/page errors and zero horizontal page overflow.
+- **Continuous Integration**: [Validate frontend](./.github/workflows/validate.yml) runs the existing tests, linter, and production build on pushes to `main` and the FSD submission branch. Inspect the latest [GitHub Actions run](https://github.com/PREETCHAUHAN2005/Oppora---An_opportunity_hub/actions) for actual results.
+- **Manual Browser Verification**: Check desktop and mobile layouts, the college header/footer, demo login, navigation, tracker changes, and deep-route refreshes after deployment. Live Render checks remain pending until the URL is added.
 
 ---
 
 ## Render Deployment Instructions
 
-Oppora includes [`render.yaml`](./render.yaml) preconfigured for a **Render Static Site** with client-side SPA routing rewrites:
+Follow the complete [step-by-step Render deployment roadmap](./docs/RENDER_DEPLOYMENT.md), including evaluator checks and common fixes.
 
 | Setting | Value |
 |---|---|
 | Service Type | Static Site |
-| Service Name | `oppora` |
+| Repository | `PREETCHAUHAN2005/Oppora---An_opportunity_hub` |
 | Branch | `main` |
+| Root Directory | Leave blank (repository root) |
 | Build Command | `npm ci && npm run build` |
 | Publish Directory | `dist` |
+| Node.js | `24.22.1` via `.node-version` |
 | Environment Variables | None required |
-| Rewrite Rule | `/*` → `/index.html` (Rewrite) |
+| SPA Rewrite | `/*` → `/index.html` with action **Rewrite** |
 
-To deploy on Render:
-1. Push the `oppora` repository to GitHub/GitLab.
-2. In the Render dashboard, select **New → Blueprint** (to use `render.yaml`) or **New → Static Site**.
-3. Confirm the build command (`npm ci && npm run build`) and publish directory (`dist`), and ensure the `/*` → `/index.html` rewrite rule is active so refreshing deep routes such as `/explore` or `/tracker` does not return a server 404.
+The existing [`render.yaml`](./render.yaml) applies these settings when creating a **Blueprint**. If you choose **New → Static Site** manually, add the rewrite in Render's **Redirects/Rewrites** settings yourself. A static site requires no start command.
+
+After a successful deploy, open the assigned URL, verify the student login and deep routes, and fill in the blank **Render URL** field at the top of this README. Deployment is not yet verified.
 
 ---
 
@@ -295,4 +335,7 @@ To deploy on Render:
 ## Academic Project Context & Author
 
 - **Academic Context:** Developed as a **Full Stack Development (FSD)** academic project submission by a **B.Tech Computer Science and Engineering (CSE)** undergraduate.
-- **Author:** B.Tech Computer Science and Engineering undergraduate (project creator).
+- **Institution:** ABESEC Ghaziabad.
+- **Developed & Maintained By:** Preet Chauhan — CSE 22.
+- **Team:** Full Stack Development Team.
+- **Copyright:** © 2026 ABESEC Ghaziabad. All Rights Reserved.

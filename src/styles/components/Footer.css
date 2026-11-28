@@ -95,6 +95,27 @@
   letter-spacing: var(--letter-spacing-tight);
 }
 
+.footer__attribution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 100%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.footer__developer {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: var(--line-height-normal);
+}
+
+.footer__team {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  line-height: var(--line-height-normal);
+}
+
 .footer__copyright {
   font-size: var(--font-size-sm);
   color: rgba(255, 255, 255, 0.65);
@@ -122,5 +143,9 @@
   .footer__bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer__attribution {
+    text-align: left;
   }
 }
