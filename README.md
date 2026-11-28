@@ -13,8 +13,7 @@
 
 ## FSD Evaluation Access
 
-**Render URL:** <!-- Add your working Render deployment URL here after deployment. -->
-
+**Render URL: https://oppora-an-opportunity-hub.onrender.com
 | Submission Detail | Value |
 |---|---|
 | Institution | ABESEC Ghaziabad |
